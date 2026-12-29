@@ -8,7 +8,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#14121a">
-<title>นักดาบฝ่าทัพ 0.6.1</title>
+<title>Samurai vs Zombie 0.6.1</title>
+<meta name="description" content="ฟันฝ่าฝูงซอมบี้นับร้อย เก็บเลเวล เลือกสกิล เล่นได้ทั้งมือถือและคอม">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://f-tyk-git.github.io/sword-vs-zombie/">
+<meta property="og:title" content="Samurai vs Zombie">
+<meta property="og:description" content="ฟันฝ่าฝูงซอมบี้นับร้อย เก็บเลเวล เลือกสกิล เล่นได้ทั้งมือถือและคอม">
+<meta property="og:image" content="https://f-tyk-git.github.io/sword-vs-zombie/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <style>
 :root{--bone:#efe6d4;--ink:#14121a;--gold:#e6ad4a;--red:#e2452c;--dim:#a49c90}
 *{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--bone);font-family:"Leelawadee UI","Noto Sans Thai",Sarabun,Tahoma,sans-serif;-webkit-user-select:none;user-select:none}
@@ -117,12 +125,12 @@ button{font:600 17px "Leelawadee UI","Noto Sans Thai",Tahoma,sans-serif;color:va
 <div id="stage"></div>
 <div id="say"></div>
 <div id="cards" class="page"><h2 id="cardt">เลือกหนึ่งอย่าง</h2><div id="row"></div><div id="own" class="own"></div><small><span class="pc">กด 1 2 3 หรือคลิก</span><span class="mob">แตะการ์ดที่ต้องการ</span></small></div>
-<div id="menu" class="page"><div class="box"><h1>นักดาบฝ่าทัพ</h1><p>ฝ่าฝูงมอนที่ไหลมาไม่หยุด จากทุ่งหญ้าไปถึงกำแพงปราสาท ล้มผู้คุมประตูแต่ละด่าน แล้วทางจะเปิด ถ้ายังล้มไม่ไหว อยู่เก็บเลเวลก่อนได้ แต่มอนก็เก่งขึ้นตามเวลา</p>
+<div id="menu" class="page"><div class="box"><h1>Samurai vs Zombie</h1><p>ฝ่าฝูงมอนที่ไหลมาไม่หยุด จากทุ่งหญ้าไปถึงกำแพงปราสาท ล้มผู้คุมประตูแต่ละด่าน แล้วทางจะเปิด ถ้ายังล้มไม่ไหว อยู่เก็บเลเวลก่อนได้ แต่มอนก็เก่งขึ้นตามเวลา</p>
   <div class="keys pc"><div><kbd>W A S D</kbd>เดิน</div><div><kbd>เมาส์</kbd>เล็ง</div><div><span class="badge main"><svg class="mouse" viewBox="0 0 20 26"><path d="M10 2C5 2 2 5 2 10V11H10Z" fill="currentColor"/><path d="M10 2C15 2 18 5 18 10V16C18 21 15 24 10 24S2 21 2 16V10C2 5 5 2 10 2ZM2 11H18M10 2V11" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>คลิกซ้าย สกิลหลัก กดค้างได้</div><div><span class="badge second"><svg class="mouse" viewBox="0 0 20 26"><path d="M10 2C15 2 18 5 18 10V11H10Z" fill="currentColor"/><path d="M10 2C15 2 18 5 18 10V16C18 21 15 24 10 24S2 21 2 16V10C2 5 5 2 10 2ZM2 11H18M10 2V11" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>คลิกขวา สกิลรอง กดค้างได้</div><div><span class="badge special"><kbd class="cap">E</kbd></span>สกิลพิเศษ</div><div><span class="badge ult"><kbd class="cap">R</kbd></span>สกิลไม้ตาย</div><div><kbd>Space</kbd>พุ่งหลบ</div><div><kbd>Esc</kbd>หยุด</div></div>
   <div class="keys mob"><div><i class="thumb"></i>ลากนิ้วซ้ายเพื่อเดิน</div><div><span class="badge dash" data-shape="dash"></span>พุ่งหลบ</div><div><span class="badge main" data-shape="main"></span>สกิลหลัก กดค้างได้</div><div><span class="badge second" data-shape="second"></span>สกิลรอง</div><div><span class="badge special" data-shape="special"></span>สกิลพิเศษ</div><div><span class="badge ult" data-shape="ult"></span>สกิลไม้ตาย</div><p><b>แตะปุ่มสกิล</b> เล็งมอนใกล้ตัวให้เอง<br><b>กดปุ่มค้างแล้วลาก</b> เล็งเองตามทิศที่ลาก</p></div>
-  <p class="s">เริ่มด้วยสกิลเดียวที่คุณเลือก <span class="pc">อาจเป็นคลิกซ้ายหรือคลิกขวา</span> ที่เหลือได้เพิ่มตอนเลเวลขึ้น สีแดงบนพื้นคือจุดที่กำลังจะโดนตี</p><button id="go">เริ่ม</button><div class="two"><button id="fs1" class="quiet">เต็มจอ</button><button id="set1" class="quiet">ตั้งค่า</button></div><p class="s mob">ภาพกระตุก กดตั้งค่า แล้วเลือกตั้งแบบเบาเครื่อง<span class="ios"><br>iPhone เล่นเต็มจอได้ถ้ากดแชร์ แล้วเพิ่มไปยังหน้าจอโฮม</span></p><p class="s">ต้นแบบลองเล่นกันในหมู่คนรู้จัก ขออย่าโพสต์หรือส่งต่อ</p><p class="v">ต้นแบบ <span id="ver">0.6.1</span></p></div></div>
+  <p class="s">เริ่มด้วยสกิลเดียวที่คุณเลือก <span class="pc">อาจเป็นคลิกซ้ายหรือคลิกขวา</span> ที่เหลือได้เพิ่มตอนเลเวลขึ้น สีแดงบนพื้นคือจุดที่กำลังจะโดนตี</p><button id="go">เริ่ม</button><div class="two"><button id="fs1" class="quiet">เต็มจอ</button><button id="set1" class="quiet">ตั้งค่า</button></div><p class="s mob">ถ้าภาพกระตุก กดตั้งค่า แล้วลดความคมเหลือ 50%<span class="ios"><br>iPhone เล่นเต็มจอได้ถ้ากดแชร์ แล้วเพิ่มไปยังหน้าจอโฮม</span></p><p class="s">ต้นแบบลองเล่นกันในหมู่คนรู้จัก ขออย่าโพสต์หรือส่งต่อ</p><p class="v">ต้นแบบ <span id="ver">0.6.1</span></p></div></div>
 <div id="pause" class="page"><div class="box"><h2>หยุดอยู่</h2><button id="resume">เล่นต่อ</button><button id="again2">เริ่มใหม่</button><button id="set2">ตั้งค่า</button><button id="fs">เต็มจอ</button><div id="own2" class="own"></div><div id="tools"><h4>เครื่องมือทดสอบ</h4><div class="tools"><button id="t-lv">ขึ้น 3 เลเวล</button><button id="t-line">ข้ามไปแนวถัดไป</button><button id="t-stage">ข้ามไปด่านถัดไป</button><button id="t-boss">ข้ามไปบอส</button><button id="t-cd">คูลดาวน์สั้น</button><button id="t-god">ไม่ตาย</button></div></div></div></div>
-<div id="set" class="page"><div class="box"><h2>ตั้งค่า</h2><p class="s">เกมไม่ปรับค่าพวกนี้เอง คุณเป็นคนเลือกเท่านั้น เปลี่ยนแล้วเห็นผลทันทีและจำไว้ให้รอบหน้า</p><div id="setl"></div><button id="setback">กลับ</button><div class="two"><button id="setlight" class="quiet">ตั้งแบบเบาเครื่อง</button><button id="setfull" class="quiet">ตั้งเป็นเต็มทุกอย่าง</button></div><p class="s">แบบเบาเครื่อง: ภาพคม 70% ควันน้อย ศพน้อย ปิดเงา จำนวนมอนเท่าเดิม</p></div></div>
+<div id="set" class="page"><div class="box"><h2>ตั้งค่า</h2><p class="s">มือถือเริ่มที่แบบเบาเครื่อง คอมเริ่มที่เต็ม จากนั้นเกมไม่ปรับค่าเอง คุณเป็นคนเลือกเท่านั้น เปลี่ยนแล้วเห็นผลทันทีและจำไว้ให้รอบหน้า</p><div id="setl"></div><button id="setback">กลับ</button><div class="two"><button id="setlight" class="quiet">ตั้งแบบเบาเครื่อง</button><button id="setfull" class="quiet">ตั้งเป็นเต็มทุกอย่าง</button></div><p class="s">แบบเบาเครื่อง: ภาพคม 70% ควันน้อย ศพน้อย ปิดเงา จำนวนมอนเท่าเดิม</p></div></div>
 <div id="end" class="page"><div class="box"><h1 id="endt"></h1><p id="endp"></p><div id="endl"></div><button id="again">เล่นอีกรอบ<span class="pc"> (Space)</span></button><button id="copy" class="quiet">คัดลอกผลไปส่งให้คนทำ</button><textarea id="copyt" readonly></textarea><p class="s">เกมไม่ส่งอะไรออกเน็ต ในผลไม่มีชื่อหรือข้อมูลเครื่องของคุณ</p></div></div>
 <div id="turn"><svg viewBox="0 0 64 64"><rect x="22" y="3" width="22" height="40" rx="4"/><path d="M10 34C9 50 24 58 44 54M44 54L36 48M44 54L38 62"/></svg><b>หมุนมือถือเป็นแนวนอน</b><p>เกมหยุดรออยู่ ถ้าจอไม่หมุนตาม ให้ปิดล็อกการหมุนหน้าจอก่อน</p><button id="fs2">เต็มจอแนวนอน</button></div>
 <div id="cover" class="page on"><div id="load">กำลังโหลด</div></div>
@@ -71716,9 +71724,13 @@ const KEEP = 'swordsman-settings';
 const full = () => Object.fromEntries(Object.entries(SETTINGS).map(([k, s]) => [k, s.of[0][0]]));
 
 
-function load(store) { const o = full(); try { const k = JSON.parse(store().getItem(KEEP) || '{}'); for (const s in o) if (SETTINGS[s].of.some(([v]) => v === k[s])) o[s] = k[s]; } catch {   } return o; }
+const pocket = (w = globalThis) => !!w.matchMedia?.('(pointer:coarse)').matches && !/Windows/.test(w.navigator?.userAgent || '');
+const start = phone => phone ? { ...full(), ...LIGHT } : full();
+
+
+function load(store, phone) { const o = start(phone); try { const k = JSON.parse(store().getItem(KEEP) || '{}'); for (const s in o) if (SETTINGS[s].of.some(([v]) => v === k[s])) o[s] = k[s]; } catch {   } return o; }
 function save(store, o) { try { store().setItem(KEEP, JSON.stringify(o)); return true; } catch { return false; } }
-Object.assign(__x,{SETTINGS,LIGHT,KEEP,full,load,save});});
+Object.assign(__x,{SETTINGS,LIGHT,KEEP,full,pocket,start,load,save});});
 __def("js/logic/report.js",__x=>{let SETTINGS;__on("js/logic/settings.js",__m=>{SETTINGS=__m.SETTINGS;});
 const FIELDS = ['เวอร์ชัน', 'ด่าน', 'เวลา', 'เลเวล', 'จบเพราะ', 'สกิล', 'เฟรมเรต', 'ตั้งค่า'];
 const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
@@ -71730,7 +71742,7 @@ class Pace { constructor() { this.n = this.t = this.sn = this.st = 0; this.low =
 function report(o) {
   const set = Object.entries(SETTINGS).map(([k, s]) => `${s.name} ${s.of.find(([v]) => v === o.set[k])?.[1] ?? ''}`).join(', ');
   const skills = o.skills.map(s => `  ${s.key}: ${s.name}${s.el ? ` (${s.el})` : ''}${s.cards.length ? ' | ' + s.cards.map(([a, b, c]) => `${a}${c ? ' ' + c : ''}${!c && b ? ' ' + b : ''}`).join(', ') : ' | ยังไม่มีการ์ด'}`).join('\n');
-  return ['ผลการเล่น นักดาบฝ่าทัพ', `เวอร์ชัน: ${o.version}`, `ด่าน: ${o.place}`, `เวลา: ${mmss(o.time)}`, `เลเวล: ${o.level}`, `จบเพราะ: ${o.end}`, `สกิล:\n${skills}`, `เฟรมเรต: เฉลี่ย ${Math.round(o.mean)} ต่ำสุด ${Math.round(o.worst)}`, `ตั้งค่า: ${set}`].join('\n');
+  return ['ผลการเล่น Samurai vs Zombie', `เวอร์ชัน: ${o.version}`, `ด่าน: ${o.place}`, `เวลา: ${mmss(o.time)}`, `เลเวล: ${o.level}`, `จบเพราะ: ${o.end}`, `สกิล:\n${skills}`, `เฟรมเรต: เฉลี่ย ${Math.round(o.mean)} ต่ำสุด ${Math.round(o.worst)}`, `ตั้งค่า: ${set}`].join('\n');
 }
 Object.assign(__x,{FIELDS,Pace,report});});
 __def("js/ui/icons.js",__x=>{
@@ -71911,17 +71923,19 @@ class Hud {
   }
 }
 Object.assign(__x,{Hud});});
-__def("js/ui/settings.js",__x=>{let SETTINGS,LIGHT,load,save,full;__on("js/logic/settings.js",__m=>{SETTINGS=__m.SETTINGS;LIGHT=__m.LIGHT;load=__m.load;save=__m.save;full=__m.full;});let LIMIT;__on("js/data/remains.js",__m=>{LIMIT=__m.LIMIT;});let words;__on("js/logic/touch.js",__m=>{words=__m.words;});
+__def("js/ui/settings.js",__x=>{let SETTINGS,LIGHT,load,save,full,pocket;__on("js/logic/settings.js",__m=>{SETTINGS=__m.SETTINGS;LIGHT=__m.LIGHT;load=__m.load;save=__m.save;full=__m.full;pocket=__m.pocket;});let LIMIT;__on("js/data/remains.js",__m=>{LIMIT=__m.LIMIT;});let words;__on("js/logic/touch.js",__m=>{words=__m.words;});
 const $ = i => document.getElementById(i), store = () => localStorage;
 const DO = {
   sharp(G, v) { G.stage.ratio = v; G.stage.resize(); },
   bits(G, v) { G.set.bits = v; },
   dead(G, v) { const g = G.gore, h = g.heap, P = G.P.p; h.max = Math.max(200, Math.round(LIMIT.lying * v)); while (h.n - g.sinks.length > h.max - 90) { const r = h.oldest(P.x, P.z); if (!r) break; g.free(r); } },
-  shade(G, v) { const s = G.stage; s.R.shadowMap.autoUpdate = !!v; s.key.shadow.intensity = v; },
+  
+
+  shade(G, v) { const s = G.stage; s.R.shadowMap.autoUpdate = !!v; s.R.shadowMap.needsUpdate = true; s.key.shadow.intensity = v; },
   shake(G, v) { G.set.shake = v; }, flash(G, v) { G.set.flash = v; }, sound(G, v) { G.snd.loud(v); }, stat(G, v) { $('stat').style.display = v ? '' : 'none'; },
 };
 function settings(G) {
-  const S = G.set = load(store), st = G.stage, bump = st.bump.bind(st); st.bump = x => bump(x * Math.sqrt(S.shake)); 
+  const S = G.set = load(store, pocket()), st = G.stage, bump = st.bump.bind(st); st.bump = x => bump(x * Math.sqrt(S.shake)); 
 
   
 
